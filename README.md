@@ -45,7 +45,12 @@ puce_educacion/
 
 ```text
 http://localhost/puce_educacion/
+
 ```
+```Dominio del Sitio en la Web
+https://edubien.infy.click/index.php
+```
+
 
 ## Trabajo colaborativo
 
