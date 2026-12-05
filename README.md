@@ -58,4 +58,4 @@ El proyecto utiliza Git y GitHub para gestionar versiones y facilitar el trabajo
 
 ## Autores
 
-Equipo de desarrollo – PUCE Educación.
+Anderson Meza & Jandry López
