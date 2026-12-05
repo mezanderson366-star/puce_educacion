@@ -1,0 +1,31 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 20px;
+}
+
+form {
+    margin-bottom: 30px;
+}
+
+label {
+    display: block;
+    margin-top: 10px;
+}
+
+input,
+select {
+    display: block;
+    margin-top: 4px;
+}
+
+button {
+    margin-top: 15px;
+}
+
+.exito {
+    color: green;
+}
+
+.error {
+    color: red;
+}
