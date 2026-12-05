@@ -35,7 +35,7 @@
         <input id="car_propietario" name="car_propietario" required>
 
         <label for="tel_propietario">Teléfono:</label>
-        <input id="tel_propietario" name="tel_propietario" type="tel" required>
+        <input id="tel_propietario" name="tel_propietario" type="tel" inputmode="numeric" pattern="[0-9]{1,10}" maxlength="10" title="Ingresa solo números, máximo 10 dígitos" required>
 
         <button type="submit" <?= $errorConexion !== null ? 'disabled' : '' ?>>Guardar propietario</button>
     </form>

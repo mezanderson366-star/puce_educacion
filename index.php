@@ -25,36 +25,9 @@ function mayusculas(string $valor): string
     ]));
 }
 
-function cedulaEcuatorianaValida(string $cedula): bool
+function cedulaValida(string $cedula): bool
 {
-    if (!preg_match('/^\d{10}$/', $cedula)) {
-        return false;
-    }
-
-    $provincia = (int) substr($cedula, 0, 2);
-    $tercerDigito = (int) $cedula[2];
-
-    if ($provincia < 1 || $provincia > 24 || $tercerDigito > 5) {
-        return false;
-    }
-
-    $suma = 0;
-    for ($i = 0; $i < 9; $i++) {
-        $digito = (int) $cedula[$i];
-        if ($i % 2 === 0) {
-            $digito *= 2;
-            if ($digito > 9) {
-                $digito -= 9;
-            }
-        }
-        $suma += $digito;
-    }
-
-    $verificador = 10 - $suma % 10;
-    if ($verificador === 10) {
-        $verificador = 0;
-    }
-    return $verificador === (int) $cedula[9];
+    return preg_match('/^[0-9]{10}$/', $cedula) === 1;
 }
 
 function redirigirConMensaje(string $tipo, string $mensaje): never
@@ -104,8 +77,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $pdo instanceof PDO) {
                 redirigirConMensaje('error', 'Completa todos los campos del propietario.');
             }
 
-            if (!cedulaEcuatorianaValida($cedula)) {
-                redirigirConMensaje('error', 'La cédula ecuatoriana no es válida.');
+            if (!cedulaValida($cedula)) {
+                redirigirConMensaje('error', 'La cédula debe tener exactamente 10 dígitos.');
+            }
+
+            if (!preg_match('/^[0-9]{1,10}$/', $telefono)) {
+                redirigirConMensaje('error', 'El teléfono debe contener solo números y no superar los 10 dígitos.');
             }
 
             $consulta = $pdo->prepare(
