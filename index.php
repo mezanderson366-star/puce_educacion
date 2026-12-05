@@ -83,7 +83,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $pdo instanceof PDO) {
 
             if (!preg_match('/^[0-9]{1,10}$/', $telefono)) {
                 redirigirConMensaje('error', 'El teléfono debe contener solo números y no superar los 10 dígitos.');
-            }
+                }
 
             $consulta = $pdo->prepare(
                 'SELECT 1 FROM tbl_propietario_educacion WHERE cex_propietario = :cedula LIMIT 1'
