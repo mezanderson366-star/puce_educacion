@@ -70,6 +70,26 @@ CREATE TABLE IF NOT EXISTS `tbl_propietario_educacion` (
 INSERT INTO `tbl_propietario_educacion` (`idx_propietario`, `cex_propietario`, `ape_propietario`, `nom_propietario`, `car_propietario`, `tel_propietario`) VALUES
 (1, '2351074105', 'Meza Vizuete', 'Anderson Joel', 'Docente', '0967963621'),
 (2, '8742022222', 'Morales', 'Mishell', 'Administrativo', '0987451236');
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `tbl_usuarios` (login)
+-- Usuario de prueba: admin / admin123
+--
+
+DROP TABLE IF EXISTS `tbl_usuarios`;
+CREATE TABLE IF NOT EXISTS `tbl_usuarios` (
+  `id_usuario` int NOT NULL AUTO_INCREMENT,
+  `usu_usuario` varchar(30) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `cla_usuario` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `nom_usuario` varchar(100) COLLATE utf8mb4_unicode_ci NOT NULL,
+  PRIMARY KEY (`id_usuario`),
+  UNIQUE KEY `uk_usu_usuario` (`usu_usuario`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+INSERT IGNORE INTO `tbl_usuarios` (`usu_usuario`, `cla_usuario`, `nom_usuario`) VALUES
+('admin', '$2y$10$6G/632.WM2EQyX1izH289u7BjXhChftBpCoieWdV88BT61CHyC9aS', 'Administrador');
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
