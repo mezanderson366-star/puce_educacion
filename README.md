@@ -19,12 +19,30 @@ PUCE Educación es un sistema de gestión educativa desarrollado como proyecto a
 ```text
 puce_educacion/
 ├── database/
-│   └── inventario_educacion.sql
+│   ├── inventario_educacion.sql   (BD completa, incluye tbl_usuarios)
+│   └── usuarios.sql               (solo la tabla de usuarios del login)
+├── includes/
+│   ├── funciones.php              (sesión, conexión, mensajes, token)
+│   ├── iconos.php                 (iconos SVG)
+│   ├── encabezado.php             (barra superior y menú lateral)
+│   └── pie.php                    (toasts y script)
+├── js/
+│   └── toast.js                   (toasts informativos)
 ├── conexion.php
-├── index.php
+├── estilos.css
+├── index.php                      (redirige al login o al dashboard)
 ├── login.php
+├── logout.php
+├── dashboard.php
+├── trabajadores.php               (registro de trabajadores)
+├── inventario.php                 (registro de bienes)
 └── README.md
 ```
+
+## Acceso de prueba
+
+- Usuario: `admin`
+- Contraseña: `admin123` (guardada cifrada con `password_hash`)
 
 ## Requisitos
 
